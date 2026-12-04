@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Formatting
+        run: ruff format --check .
+      # No API key in CI: every test uses a fake model client.
+      - name: Test
+        run: pytest -v
+
+  smoke:
+    # Builds and starts the real container, which unit tests never do.
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and start
+        run: |
+          docker build -t palautevahti .
+          docker run -d -p 8000:8000 --name pv palautevahti
+          for i in $(seq 1 20); do curl -fs http://localhost:8000/health && break; sleep 1; done
+      - name: Analyse the sample (baseline mode)
+        run: |
+          curl -fs http://localhost:8000/health
+          curl -fs -X POST --data-urlencode "text@sample/web_development_basics.txt" \
+            http://localhost:8000/analyse | grep -q "Keyword baseline"
+      - name: Logs on failure
+        if: failure()
+        run: docker logs pv

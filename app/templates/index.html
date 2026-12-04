@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <h1>Read 200 feedback comments in two minutes</h1>
+  <p>At the end of every course, teachers get a pile of open-ended feedback. Reading it all
+    takes hours, so it often gets skimmed, and students rarely hear what changed. Paste the
+    comments here: Palautevahti groups them into themes, shows real quotes for each, suggests
+    one change per theme and drafts a "you said, we will" message to the class.</p>
+  <p class="mode {{ 'on' if model_on else 'off' }}">
+    {% if model_on %}Model: on (Gemini). Emails, phone numbers and student numbers are removed before sending.
+    {% else %}Model: off (no API key), so the keyword baseline is used. See README to turn the model on.{% endif %}
+  </p>
+</section>
+
+<form method="post" action="{{ url_for('web.analyse') }}" enctype="multipart/form-data" class="card">
+  <label for="course">Course (optional)</label>
+  <input id="course" name="course" placeholder="e.g. Web Development Basics, autumn 2026"
+         value="{{ 'Web Development Basics, period 2 (sample)' if text else '' }}">
+
+  <label for="text">Feedback comments</label>
+  <p class="hint">One comment per line, or separate comments with a blank line. Finnish and English both work.</p>
+  <textarea id="text" name="text" rows="14">{{ text }}</textarea>
+
+  <label for="file">…or upload a .txt or .csv export</label>
+  <input id="file" name="file" type="file" accept=".txt,.csv">
+
+  <div class="actions">
+    <button type="submit">Analyse feedback</button>
+    <a href="{{ url_for('web.index', sample=1) }}">Load fictional sample (32 comments)</a>
+  </div>
+</form>
+{% endblock %}

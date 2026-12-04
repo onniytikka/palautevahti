@@ -1,0 +1,32 @@
+The weekly coding exercises were the best part, I learned more from them than from anything else.
+Lectures were clear and the teacher explained JavaScript promises really well.
+Too much work for 5 credits. Weeks 4-6 took me 20+ hours each.
+The final project deadline was in the same week as three other courses' exams, impossible to plan.
+Please put the lecture recordings online, I work in the evenings and can't always come.
+Instructions for assignment 3 were confusing, half of our group misunderstood what to return.
+I liked the live coding in lectures, seeing mistakes being fixed helped a lot.
+Moodle was a mess: some links pointed to last year's material.
+Ohjeet olivat välillä epäselviä, varsinkin palautusohjeet.
+More examples please! The slides had theory but not enough code examples.
+The teacher answered questions in the chat fast, even in the evenings. Thank you!
+Workload was ok at the start but the last three weeks were way too heavy.
+Getting the dev environment installed took me two full days, a ready setup guide would help.
+Group work was good but one person did nothing and the grading didn't take that into account.
+Tehtävät olivat hyödyllisiä ja opin paljon. Työmäärä oli kuitenkin liian suuri.
+Assignment feedback came very late, I didn't know if I was doing it right before the next one was due.
+Great course overall, I finally understand how the frontend and backend talk to each other.
+The exam tested things we hadn't practised in the exercises.
+I'd like a short video for each assignment showing what the end result should look like.
+Contact me if you want more details: matti.example@metropolia.fi or 040 123 4567
+Lecture room was too small, many people stood at the back in the first weeks.
+The pace in lectures was too fast when we got to databases.
+Peer reviews were useful, I learned from reading others' code.
+Luennot olivat hyviä, mutta materiaali Moodlessa oli sekavassa järjestyksessä.
+The grading criteria for the project should be published at the start, not two weeks before the deadline.
+no comments
+Teaching assistants in the lab sessions were really helpful.
+Some of the example code in the slides didn't run, which was frustrating.
+I would have liked more help with Git, it was assumed everyone knows it.
+Arviointikriteerit olisi hyvä kertoa heti kurssin alussa.
+ok
+The course was useful for my work placement, we use the same stack there.

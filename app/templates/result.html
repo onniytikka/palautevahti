@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Result · Palautevahti{% endblock %}
+{% block content %}
+{% set total = comments|length %}
+<section class="summary">
+  <h1>{{ course or "Feedback analysis" }}</h1>
+  <p class="stats">
+    <strong>{{ total }}</strong> comments ·
+    <strong>{{ result.themes|length }}</strong> themes ·
+    <strong>{{ result.unassigned_ids|length }}</strong> in no theme ·
+    {{ redactions }} personal detail(s) removed ·
+    <span class="source {{ result.source }}">{{ "Gemini" if result.source == "model" else "Keyword baseline" }}</span>
+  </p>
+  {% for w in result.warnings %}<p class="notice">{{ w }}</p>{% endfor %}
+  <p><a href="{{ url_for('web.index') }}">← Analyse another course</a></p>
+</section>
+
+{% for theme in result.themes %}
+<article class="card theme">
+  <header>
+    <h2>{{ theme.title }}</h2>
+    <span class="sentiment {{ theme.sentiment }}">{{ theme.sentiment }}</span>
+  </header>
+  <div class="bar" title="{{ theme.count }} of {{ total }} comments">
+    <span style="width: {{ (100 * theme.count / total)|round(1) }}%"></span>
+  </div>
+  <p class="count">{{ theme.count }} of {{ total }} comments ({{ (100 * theme.count / total)|round|int }} %)</p>
+  <p>{{ theme.summary }}</p>
+  <p class="suggestion"><strong>Try next time:</strong> {{ theme.suggestion }}</p>
+  <ul class="quotes">
+    {% for i in theme.comment_ids[:3] %}<li><span class="num">#{{ i }}</span> “{{ comments[i - 1] }}”</li>{% endfor %}
+  </ul>
+  {% if theme.count > 3 %}
+  <details>
+    <summary>All {{ theme.count }} comments</summary>
+    <ul class="quotes">
+      {% for i in theme.comment_ids[3:] %}<li><span class="num">#{{ i }}</span> “{{ comments[i - 1] }}”</li>{% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</article>
+{% endfor %}
+
+{% if result.unassigned_ids %}
+<details class="card">
+  <summary>{{ result.unassigned_ids|length }} comment(s) in no theme</summary>
+  <ul class="quotes">
+    {% for i in result.unassigned_ids %}<li><span class="num">#{{ i }}</span> “{{ comments[i - 1] }}”</li>{% endfor %}
+  </ul>
+</details>
+{% endif %}
+
+{% if result.message_to_students %}
+<section class="card">
+  <h2>Draft message to the class</h2>
+  <p class="hint">A draft: check it and change anything you won't actually do.</p>
+  <textarea id="message" rows="7">{{ result.message_to_students }}</textarea>
+  <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('message').value); this.textContent = 'Copied';">Copy</button>
+</section>
+{% endif %}
+
+<p class="hint method">Quotes are taken word for word from the comments and the counts are calculated by the app.
+  The model only chooses which comment numbers belong to which theme.</p>
+{% endblock %}
