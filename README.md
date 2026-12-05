@@ -7,7 +7,7 @@ on: how many students said it, real quotes, one concrete change to try, and a dr
 "you said, we will" message to the class. Built as the coding assignment for Metropolia's
 *Student coders for AI projects* application. All sample feedback is fictional.
 
-![Result page for the fictional sample (keyword baseline; model screenshot to come)](docs/screenshots/2-result-baseline.png)
+![Result page for the fictional sample (Gemini)](docs/screenshots/2-result-model.png)
 
 ## The problem
 
@@ -64,7 +64,7 @@ Without an API key, or if the model call fails, the app uses a **keyword baselin
 ## Tech
 
 Python 3.12, Flask (application factory + blueprint), Jinja templates, plain CSS, no JS framework
-(a few characters of JS for the Copy button). Gemini 2.5 Flash via REST. pytest, ruff, GitHub
+(a few characters of JS for the Copy button). Gemini 3.8 Flash via REST. pytest, ruff, GitHub
 Actions (lint, tests, Docker build + smoke test). Docker image runs as a non-root user; `render.yaml`
 for Render.
 
@@ -86,7 +86,7 @@ Tests: `pytest` (no key needed: every test uses a fake model client). Lint: `ruf
 
 ## Testing
 
-37 tests cover parsing (lines, blank-line blocks, CSV column detection, limits), redaction (what
+38 tests cover parsing (lines, blank-line blocks, CSV column detection, limits), redaction (what
 is removed and what ordinary numbers are left alone), validation of the model's answer (invented
 numbers, a comment in two themes, empty themes, unknown sentiment, garbage input), the fallbacks
 (no key, API error, no usable theme), the Gemini client (JSON parsing, key in header, HTTP errors)
