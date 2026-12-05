@@ -6,7 +6,7 @@ import os
 class Config:
     # Without a key the app still works, using the keyword baseline instead of the model.
     GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
     # Signs the session cookie. Set a real value when deployed.
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-not-secret")
     # Limits keep one request cheap and fast, and stop someone pasting a whole book.

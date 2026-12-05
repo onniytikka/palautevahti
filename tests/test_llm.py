@@ -44,6 +44,15 @@ def test_http_error_becomes_llm_error(monkeypatch):
         llm.GeminiClient("k", "m").generate_json("hi", {})
 
 
+def test_unknown_model_names_the_model(monkeypatch):
+    def fake_urlopen(request, timeout):
+        raise urllib.error.HTTPError(request.full_url, 404, "not found", {}, None)
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", fake_urlopen)
+    with pytest.raises(llm.LLMError, match="'old-model' not found"):
+        llm.GeminiClient("k", "old-model").generate_json("hi", {})
+
+
 def test_non_json_answer_becomes_llm_error(monkeypatch):
     monkeypatch.setattr(
         llm.urllib.request, "urlopen", lambda r, timeout: FakeResponse(gemini_payload("not json"))

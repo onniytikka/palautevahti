@@ -44,6 +44,9 @@ class GeminiClient:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
                 payload = json.load(response)
         except urllib.error.HTTPError as e:
+            if e.code == 404:
+                # Google retires old model names; the URL then no longer exists.
+                raise LLMError(f"Model '{self.model}' not found: check GEMINI_MODEL") from e
             raise LLMError(f"Model API returned HTTP {e.code}") from e
         except (urllib.error.URLError, TimeoutError) as e:
             raise LLMError("Could not reach the model API") from e
