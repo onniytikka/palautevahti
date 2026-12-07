@@ -39,3 +39,5 @@ Onni commits. Before submitting: `/writeup`. A hook runs ruff on every Python fi
 - Tests never call the real API: `tests/conftest.py` has `FakeClient`; set
   `app.config["LLM_CLIENT"]`.
 - Gemini free tier has rate limits (HTTP 429): the app then shows the baseline with a warning.
+- Submitted to Metropolia on 5.12.2026 (repo link, README screenshots). Until they decide: no
+  history rewrites, and keep the README images and the Gemini model setting working.
